@@ -43,6 +43,4 @@ Use `CONTEXT.md` vocabulary for the domain, `/deepen` vocabulary for architectur
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, run `/align` to walk the design tree — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive. Keep the domain model current inline with `/model`: add new concept names to `CONTEXT.md` (e.g. naming a `LeadScore` seam in Relay CRM's lead-scoring pipeline), sharpen fuzzy terms, and offer an ADR if the user rejects a candidate for a load-bearing reason a future review would re-suggest.
-
-The picked candidate becomes an *idea* you can take into the main flow at `/align`.
+Use `/align` to explore the chosen change, its dependencies, the proposed interface and which tests should survive. Use `/model` for new terms and lasting decisions, including why a tempting alternative was rejected.
