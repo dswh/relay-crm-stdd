@@ -60,4 +60,4 @@ Write the regression test **before the fix**, but only if there's a **correct se
 - [ ] Throwaway harnesses deleted
 - [ ] Correct hypothesis stated in the commit/PR message
 
-**Then ask: what would have prevented this bug?** If the answer is architectural (no good seam, tangled callers, hidden coupling — e.g. Relay CRM's lead-scoring path with no seam to assert a score at the call site), hand off to `/sweep` with specifics — after the fix is in, when you know the most.
+**What would have prevented this bug?** If the fix reveals hidden coupling or a hard-to-test interface, pass the specific example to `/sweep`.

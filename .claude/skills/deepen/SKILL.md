@@ -62,25 +62,9 @@ When designing an interface, ask: Fewer methods? Simpler parameters? More comple
 
 ## Designing for testability
 
-1. **Accept dependencies, don't create them.**
-
-   ```typescript
-   // Testable
-   function scoreLead(lead, scoringService) {}
-   // Hard to test
-   function scoreLead(lead) { const svc = new ScoringService(); }
-   ```
-
-2. **Return results, don't produce side effects.**
-
-   ```typescript
-   // Testable
-   function calculateScore(lead): Score {}
-   // Hard to test
-   function applyScore(lead): void { lead.score += delta; }
-   ```
-
-3. **Small surface area.** Fewer methods = fewer tests. Fewer params = simpler setup.
+1. Pass in dependencies that vary, such as a clock, so tests can set the time.
+2. Return observable results where possible. Keep side effects at the boundary.
+3. Expose only the operations callers need.
 
 ## A mental trick for retaining your codebase
 
