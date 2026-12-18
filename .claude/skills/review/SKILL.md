@@ -1,31 +1,19 @@
 ---
 name: review
-description: Fresh-context code review of a diff against the standards. Run after implementing, before human QA.
+description: Review the full change against the specification and engineering standards with separate verdicts.
 ---
 
 # Review
 
-A cheap, high-value pass that catches bugs before a human looks. Models review well — but only in the smart zone.
+Start with the agreed baseline, the ticket and parent spec, the applicable project standards and any verification evidence. Use fresh context where possible.
 
-## Run it in a fresh context
+Identify every commit in scope plus staged, unstaged and relevant untracked files. Exclude pre-existing unrelated work. If the baseline is unclear, resolve it before claiming full coverage. Report missing inputs or an empty diff.
 
-The agent that just implemented is at the tired tail of its context — it reviews in the dumb zone. **Clear the context (or start a fresh session) before reviewing**, so the reviewer reasons sharply over the diff and the standards. Never review in the window you implemented in.
+Review the same changes in two independent passes.
 
-## Push the standards in
+- **Spec.** Check each acceptance example, missing or incorrect behavior, unintended scope and gaps in runtime evidence.
+- **Engineering.** Check documented conventions, public boundaries, failure paths, test quality and maintainability. Separate rule violations from judgment calls.
 
-Standards are **pushed**, not pulled, for review: hand the reviewer the diff *and* the standards (`CLAUDE.md` rules, relevant skills, conventions). The implementer may pull on demand; the reviewer should have them in front of it. (See "push vs pull" in `CONTEXT.md`.) Consider a stronger model for review than for implementation.
+Give each pass a verdict of **pass**, **changes needed** or **unverified**. Prioritize findings by impact. Include the location, violated expectation and how to reproduce it. State remaining risks.
 
-## What to check
-
-- **Behavior vs spec** — does the diff satisfy the spec's acceptance criteria, and nothing it shouldn't (scope creep)?
-- **Tests** — testing behavior through public interfaces, or coupled to implementation? Do they exercise the new path? (See `/tdd`.)
-- **Module shape** — modules kept deep, or shallow pass-throughs and leaky seams? (See `/deepen`.)
-- **Edge cases & error states** the happy path skipped.
-- **Domain language** — names match `CONTEXT.md`; no new jargon for existing concepts (e.g. Relay's "Lead Scoring").
-- **Footguns** — auth/permission gaps, missing input validation, N+1s, anything irreversible.
-
-## Output
-
-A prioritized list: must-fix → should-fix → nits. For must-fix, point at the behavior and why it's wrong, not just the line. Findings not fixed now become issues on the board.
-
-Review catches what's below the waterline; QA imposes taste on top.
+If a correction could recur, suggest the smallest lasting improvement to a test, interface, rule or spec. Skip this when there is no recurring issue.
