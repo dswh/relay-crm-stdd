@@ -15,8 +15,8 @@ Most repos have a single context:
 /
 ├── CONTEXT.md
 ├── docs/adr/
-│   ├── 0001-event-sourced-lead-scores.md
-│   └── 0002-nightly-decay-job.md
+│   ├── 0001-event-storage.md
+│   └── 0002-retry-policy.md
 └── src/
 ```
 
